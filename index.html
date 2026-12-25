@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J&amp;J US Surgical Vision Radar</title>
+<meta name="description" content="Daily competitive intelligence for J&amp;J US Surgical Vision, built only from public SEC, FDA, CMS and trade-press sources.">
+<style>
+:root{--bg:#f4f6fa;--card:#ffffff;--ink:#14213d;--muted:#5b6780;--line:#e3e7ef;--accent:#0b5cad;--ahead:#15803d;--aheadbg:#e6f6ec;--even:#a16207;--evenbg:#fdf3d7;--behind:#b91c1c;--behindbg:#fbe4e4;--shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1320;--card:#151d2e;--ink:#e8edf6;--muted:#9aa6bd;--line:#25304a;--accent:#6fb1ff;--ahead:#4ade80;--aheadbg:#12301f;--even:#facc15;--evenbg:#33290c;--behind:#f87171;--behindbg:#3a1616;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{background:linear-gradient(135deg,#0b2545,#0b5cad);color:#fff;padding:22px 18px}
+.wrap{max-width:1180px;margin:0 auto}
+header h1{margin:0;font-size:24px;letter-spacing:-.01em}
+header .sub{opacity:.9;font-size:13px;margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 16px}
+main{padding:18px}
+.telemetry{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--muted)}
+.chip b{color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.filters button,.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer}
+.filters button.on,.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.pillar{border-top:5px solid var(--line);cursor:pointer}
+.pillar.Ahead{border-top-color:var(--ahead)}.pillar.Even{border-top-color:var(--even)}.pillar.Behind{border-top-color:var(--behind)}
+.pillar .name{font-weight:600;font-size:14px}
+.pillar .score{font-size:38px;font-weight:750;line-height:1.1;margin-top:6px}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.badge.Ahead{color:var(--ahead);background:var(--aheadbg)}.badge.Even{color:var(--even);background:var(--evenbg)}.badge.Behind{color:var(--behind);background:var(--behindbg)}
+.delta{font-size:12px;color:var(--muted);margin-top:4px}
+.hl{font-size:13.5px;margin-top:8px}
+section{margin-top:18px}
+section h2{font-size:18px;margin:0 0 10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+h3{font-size:14px;margin:12px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+ul{margin:0;padding-left:18px}li{margin:6px 0}
+.src{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.src a{margin-right:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pane{display:none}.pane.on{display:block}
+.muted{color:var(--muted)}
+.overall{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.overall .big{font-size:30px;font-weight:750}
+svg text{fill:var(--muted);font-size:11px}
+footer{margin:28px 0 10px;text-align:center;color:var(--muted);font-size:12.5px}
+.tag{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>J&amp;J US Surgical Vision Radar</h1>
+<div class="sub" id="sub"><span>Loading latest run…</span></div>
+</div></header>
+<main class="wrap">
+<div class="telemetry" id="telemetry"></div>
+
+<div class="card" style="margin-bottom:14px"><div class="overall"><span class="muted">Overall competitive position (avg of 4 pillars)</span><span class="big" id="overall">–</span><span id="overallBadge"></span></div><p id="exec" style="margin:8px 0 0"></p><ul id="bullets"></ul></div>
+
+<div class="filters" id="filters"></div>
+<div class="grid" id="pillars"></div>
+
+<section class="card"><h2>30-day score trend</h2><div id="trend"></div></section>
+
+<section class="two" id="points">
+<div class="card"><h2>Where J&amp;J is ahead</h2><div id="ahead"></div></div>
+<div class="card"><h2>Where J&amp;J is behind</h2><div id="behind"></div></div>
+</section>
+
+<section class="card">
+<div class="tabs" id="tabs">
+<button data-t="moves" class="on">Competitor moves</button>
+<button data-t="cfo">CFO P&amp;L Lens</button>
+<button data-t="ops">Consignment Ops</button>
+<button data-t="alerts">Alerts</button>
+</div>
+<div class="pane on" id="pane-moves"><ul id="moves"></ul></div>
+<div class="pane" id="pane-cfo"><p class="muted" id="cfoRead"></p><ul id="cfo"></ul><p class="muted" style="font-size:12px">Action sizing numbers are swarm recommendations, not figures from the cited sources.</p></div>
+<div class="pane" id="pane-ops"><p class="muted" id="opsRead"></p><ul id="ops"></ul><p class="muted" style="font-size:12px">Action sizing numbers are swarm recommendations, not figures from the cited sources.</p></div>
+<div class="pane" id="pane-alerts"><ul id="alerts"></ul></div>
+</section>
+
+<footer>Public sources only — no J&amp;J internal data. Sources: Google News / publisher trade press, openFDA, SEC EDGAR. Research only, 24-agent swarm refreshed daily.</footer>
+</main>
+<script>
+const PILLARS=[["premium","Premium IOL"],["mono","Monofocal"],["profit","Profitable growth"],["consign","Consignment"]];
+const COLORS={premium:"#0b5cad",mono:"#7c3aed",profit:"#0f766e",consign:"#c2410c",overall:"#64748b"};
+let RUN=null, HIST=[], FILTER="all";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const txt=c=>c.point||c.move||c.action||c.text||c.claim||"";
+function srcLinks(c){const u=c.urls||[],s=c.sources||[],d=c.dates||[];if(!u.length)return"";return '<span class="src">'+u.map((x,i)=>'<a href="'+esc(x)+'" target="_blank" rel="noopener">'+esc(s[i]||"source")+" · "+esc(d[i]||"n.d.")+"</a>").join("")+"</span>"}
+function items(list,extra){if(!list||!list.length)return '<p class="muted">No cited items.</p>';return "<ul>"+list.map(c=>"<li>"+esc(txt(c))+(extra?extra(c):"")+srcLinks(c)+"</li>").join("")+"</ul>"}
+const fmtD=v=>v===null||v===undefined?"n/a":(v>0?"+":"")+Number(v).toFixed(1);
+function statusOf(s){return s>=0.5?"Ahead":s<=-0.5?"Behind":"Even"}
+
+function renderFilters(){const f=document.getElementById("filters");f.innerHTML=[["all","All pillars"],...PILLARS].map(([k,n])=>'<button data-k="'+k+'" class="'+(FILTER===k?"on":"")+'">'+n+"</button>").join("");f.querySelectorAll("button").forEach(b=>b.onclick=()=>{FILTER=b.dataset.k;renderAll()})}
+function renderPillars(){const g=document.getElementById("pillars");g.innerHTML=PILLARS.filter(([k])=>FILTER==="all"||FILTER===k).map(([k,n])=>{const p=RUN.pillars[k]||{};const st=p.status||statusOf(p.score||0);return '<div class="card pillar '+esc(st)+'" data-k="'+k+'"><div class="name">'+esc(p.name||n)+'</div><div class="score">'+(p.score>0?"+":"")+esc(Number(p.score).toFixed(1))+'</div><span class="badge '+esc(st)+'">'+esc(st)+'</span><div class="delta">1-day Δ '+fmtD(p.delta_1d)+" · 7-day Δ "+fmtD(p.delta_7d)+(p.confidence!=null?" · confidence "+esc(p.confidence):"")+'</div><div class="hl">'+esc(p.headline||"")+"</div></div>"}).join("");g.querySelectorAll(".pillar").forEach(c=>c.onclick=()=>{FILTER=FILTER===c.dataset.k?"all":c.dataset.k;renderAll()})}
+function renderPoints(){const keys=PILLARS.filter(([k])=>FILTER==="all"||FILTER===k);for(const [side,id] of [["ahead_points","ahead"],["behind_points","behind"]]){document.getElementById(id).innerHTML=keys.map(([k,n])=>"<h3>"+n+"</h3>"+items((RUN.pillars[k]||{})[side])).join("")}}
+function renderTrend(){const el=document.getElementById("trend");const cut=Date.now()-30*864e5;const rows=HIST.filter(h=>new Date(h.timestamp).getTime()>=cut);if(rows.length<2){el.innerHTML='<p class="muted">Trend chart appears once more than one daily run exists. Runs so far: '+HIST.length+".</p>";return}
+const W=900,H=280,L=40,R=14,T=14,B=34;const xs=rows.map(h=>new Date(h.timestamp).getTime());const x0=Math.min(...xs),x1=Math.max(...xs);const X=t=>L+(x1===x0?0:(t-x0)/(x1-x0))*(W-L-R);const Y=v=>T+(2-v)/4*(H-T-B);
+let s='<svg viewBox="0 0 '+W+" "+H+'" width="100%" role="img" aria-label="Pillar score trend">';for(let v=-2;v<=2;v++){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="currentColor" opacity="'+(v===0?.35:.12)+'"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+"</text>"}
+const series=[...PILLARS.map(([k])=>[k,k+"_score"]),"overall","overall_avg"].reduce((a,_,i)=>a,[]);
+const lines=[...PILLARS.map(([k,n])=>({key:k,name:n,field:k+"_score"})),{key:"overall",name:"Overall",field:"overall_avg"}].filter(l=>FILTER==="all"||l.key===FILTER||l.key==="overall");
+for(const l of lines){const pts=rows.filter(h=>h[l.field]!=null).map(h=>X(new Date(h.timestamp).getTime()).toFixed(1)+","+Y(h[l.field]).toFixed(1));s+='<polyline fill="none" stroke="'+COLORS[l.key]+'" stroke-width="'+(l.key==="overall"?3:2)+'" '+(l.key==="overall"?'stroke-dasharray="6 4" ':"")+'points="'+pts.join(" ")+'"/>';rows.forEach(h=>{if(h[l.field]!=null)s+='<circle cx="'+X(new Date(h.timestamp).getTime())+'" cy="'+Y(h[l.field])+'" r="3" fill="'+COLORS[l.key]+'"><title>'+esc(l.name+" "+h[l.field]+" · "+h.run_id)+"</title></circle>"})}
+const step=Math.max(1,Math.ceil(rows.length/6));rows.forEach((h,i)=>{if(i%step===0||i===rows.length-1)s+='<text x="'+X(new Date(h.timestamp).getTime())+'" y="'+(H-10)+'" text-anchor="middle">'+esc(String(h.timestamp).slice(5,10))+"</text>"});
+s+="</svg><div class='telemetry' style='margin-top:6px'>"+lines.map(l=>'<span class="chip"><b style="color:'+COLORS[l.key]+'">●</b> '+esc(l.name)+"</span>").join("")+"</div>";el.innerHTML=s}
+
+function renderAll(){renderFilters();renderPillars();renderPoints();renderTrend()}
+
+async function load(){try{const [r,h]=await Promise.all([fetch("data/latest_run.json",{cache:"no-store"}),fetch("data/history.json",{cache:"no-store"})]);RUN=await r.json();HIST=h.ok?await h.json():[]}catch(e){document.getElementById("sub").textContent="Could not load dashboard data.";return}
+const m=RUN.meta||{};document.getElementById("sub").innerHTML="<span>Run "+esc(m.run_id)+"</span><span>"+esc(m.run_at_et)+"</span><span>"+esc(m.llm_agents_succeeded)+"/"+esc(m.llm_agents_expected)+" agents</span><span>Model "+esc(m.model)+"</span>";
+const spend=m.spend_effective_usd??m.provider_reported_cost_usd??m.spend_usd;
+document.getElementById("telemetry").innerHTML=[["Evidence items",m.corpus_items],["News",m.corpus_by_kind?.news],["SEC filings",m.corpus_by_kind?.sec],["FDA PMA",(m.corpus_by_kind?.fda_pma)],["FDA 510(k)",m.corpus_by_kind?.fda_510k],["FDA recalls",m.corpus_by_kind?.fda_recall],["Source fetches OK",m.fetch_ok],["Cited claims kept",m.citation_checks?.kept_claims],["Uncited dropped",m.citation_checks?.dropped_uncited],["Agent errors",m.llm_errors],["Run cost","$"+Number(spend||0).toFixed(3)],["Runtime",m.wall_seconds+" s"],["History runs",HIST.length]].filter(x=>x[1]!==undefined&&x[1]!==null).map(([k,v])=>'<span class="chip">'+esc(k)+": <b>"+esc(v)+"</b></span>").join("");
+const scores=PILLARS.map(([k])=>Number((RUN.pillars[k]||{}).score||0));const avg=scores.reduce((a,b)=>a+b,0)/scores.length;const st=statusOf(avg);document.getElementById("overall").textContent=(avg>0?"+":"")+avg.toFixed(2);document.getElementById("overallBadge").innerHTML='<span class="badge '+st+'">'+st+"</span>";
+document.getElementById("exec").textContent=RUN.executive_summary||"";document.getElementById("bullets").innerHTML=(RUN.executive_bullets||[]).map(c=>"<li>"+esc(txt(c))+srcLinks(c)+"</li>").join("");
+document.getElementById("moves").innerHTML=(RUN.competitor_moves||[]).map(c=>"<li>"+(c.company?'<b>'+esc(c.company)+"</b> · ":"")+esc(txt(c))+srcLinks(c)+"</li>").join("")||'<li class="muted">None</li>';
+document.getElementById("cfoRead").textContent=RUN.cfo_pnl_read||"";document.getElementById("cfo").innerHTML=(RUN.cfo_actions||[]).map(c=>"<li>"+esc(txt(c))+(c.pnl_lever?'<span class="tag">'+esc(c.pnl_lever)+"</span>":"")+(c.priority?'<span class="tag">'+esc(c.priority)+"</span>":"")+srcLinks(c)+"</li>").join("");
+document.getElementById("opsRead").textContent=RUN.consignment_read||"";document.getElementById("ops").innerHTML=(RUN.consignment_actions||[]).map(c=>"<li>"+esc(txt(c))+(c.lever?'<span class="tag">'+esc(c.lever)+"</span>":"")+srcLinks(c)+"</li>").join("");
+document.getElementById("alerts").innerHTML=(RUN.alerts||[]).map(a=>"<li>"+esc(a)+"</li>").join("")||'<li class="muted">None</li>';
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="pane-"+b.dataset.t))});
+renderAll()}
+load();
+</script>
+</body>
+</html>

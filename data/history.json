@@ -1,0 +1,19 @@
+[
+ {
+  "run_id": "20261225-065827",
+  "timestamp": "2026-12-25T06:58:27.745483-05:00",
+  "premium_score": -1.0,
+  "premium_status": "Behind",
+  "mono_score": -0.5,
+  "mono_status": "Behind",
+  "profit_score": 0.0,
+  "profit_status": "Even",
+  "consign_score": -1.0,
+  "consign_status": "Behind",
+  "overall_avg": -0.625,
+  "corpus_items": 145,
+  "spend_usd": 0.065803,
+  "llm_calls": 24,
+  "llm_errors": 0
+ }
+]
